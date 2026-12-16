@@ -1,12 +1,26 @@
 # @splify2/plugin-api
 
-host API панели [splify2](https://github.com/splify2/splify2) для интерфейса плагина: **типы**, константа
-версии и сборка на vite, где `preact` один на панель и плагин.
+Типы TypeScript и плагин Vite для [прежней панели](https://github.com/splify2/splify2). Пакет версии 1.0.0 соответствует `host-api` 1.0.0. Совместимость со SteerUI не подтверждена.
 
-Версия пакета равна версии host API. Плагин объявляет её в манифесте — `"compat": {"host-api": "^1.0"}` —
-и панель не загрузит интерфейс, если её версия не подходит. Описание API —
-[docs/host-api.md](https://github.com/splify2/plugin-sdk/blob/main/docs/host-api.md), «как написать плагин» —
-[docs/guide.md](https://github.com/splify2/plugin-sdk/blob/main/docs/guide.md).
+[Чат в Telegram](https://t.me/ssplify) · [GitHub Issues](https://github.com/splify2/plugin-sdk/issues) · [Поддержать проект](https://pay.cloudtips.ru/p/fb925110)
+
+## Локальная сборка
+
+В каталоге `packages/plugin-api` выполните
+
+```sh
+npm ci
+npm run build
+npm test
+```
+
+В манифесте плагина укажите `"compat": {"host-api": "^1.0"}`. [Контракт host API](https://github.com/splify2/plugin-sdk/blob/main/docs/host-api.md) · [Подключение пакета](https://github.com/splify2/plugin-sdk/blob/main/docs/guide.md).
+
+## Поддержка
+
+Вопросы задавайте в [Telegram](https://t.me/ssplify). В [issue](https://github.com/splify2/plugin-sdk/issues) укажите версии Node.js, npm и пакета, приложите текст ошибки.
+
+[CloudTips](https://pay.cloudtips.ru/p/fb925110) · [Донаты в криптовалюте](https://github.com/splify2/plugin-sdk#поддержать-проект)
 
 ## Модуль плагина
 
@@ -53,15 +67,6 @@ export default defineConfig({ plugins: [splify2Plugin()] })
 | `index.js` | `HOST_API_VERSION` |
 | `vite.js`, `vite.d.ts` | `splify2Plugin()` и исходники прокладок `shims` |
 
-## Разработка пакета
+## Лицензия
 
-```sh
-npm install
-npm run build   # проверка типов (strict) и dist/
-npm test        # версия, прокладки на подставном хосте, конфиг vite
-npm pack --dry-run
-```
-
-Публикация — только по решению владельца: `npm publish` из каталога пакета (`prepack` соберёт `dist/`).
-
-Лицензия MIT.
+[MIT](LICENSE).

@@ -1,12 +1,6 @@
 # splify2-api 1.3 — что добавлено к 1.2
 
-splify2 26.11 говорит splify2-api **1.3**. Прибавка к [splify2-api.md](splify2-api.md), [splify2-api-1.1.md](splify2-api-1.1.md)
-и [splify2-api-1.2.md](splify2-api-1.2.md): плагин, написанный по 1.0–1.2, работает без изменений. Плагину, которому
-нужно новое, пишут `compat.splify2-api: "^1.3"`.
-
-Нужда: выход `kind: awg` — туннель WireGuard или AmneziaWG, который ядро steer создаёт само по файлу
-`/etc/steer/awg/<имя>.conf` (плагин ядра `awg`). Файл попадает на роутер через панель, и ей нужны методы, которые
-его проверят, положат и уберут.
+Методы `awg_list`, `awg_put` и `awg_del` в [API прежней панели](splify2-api.md). Для этих функций укажите `"splify2-api": "^1.3"` в `compat`. Версия хоста возвращается в поле `splify2_api` ответа `plugins_list`. Проверка на заглушке из корня SDK — `sh tests/compat/run.sh <каталог плагина> 1.3`.
 
 ## Методы `awg_list`, `awg_put`, `awg_del`
 

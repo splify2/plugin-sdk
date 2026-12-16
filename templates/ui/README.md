@@ -1,15 +1,44 @@
-# Шаблон: интерфейс на `@splify2/plugin-api`
+# Интерфейс на @splify2/plugin-api
 
-Карточка плагина во вкладке «Плагины» панели splify2: слот `pluginSettings`, компоненты панели `host.ui`,
-вызов своего метода `host.rpc.call` (rpc — shell-скрипт `rpc/hello`), строки из `i18n/<язык>.json`.
-Сборка — vite, один ES-модуль `ui/index.js` и `ui/style.css`; `preact` общий с панелью.
+Карточка для вкладки «Плагины» прежней панели. Модуль вызывает `rpc/hello` через `host.rpc.call` и регистрируется в `host.slots.pluginSettings`.
+
+[Чат в Telegram](https://t.me/ssplify) · [GitHub Issues](https://github.com/splify2/plugin-sdk/issues) · [Поддержать проект](https://pay.cloudtips.ru/p/fb925110)
+
+## Быстрый старт
+
+Шаблон использует `host-api` 1.0 прежней панели. Совместимость со SteerUI не подтверждена.
+
+Для локальной сборки укажите абсолютный путь к клону SDK в `SDK`. Установите Node.js и npm.
 
 ```sh
-npm install                      # пока пакет не опубликован: npm install -D <путь>/plugin-sdk/packages/plugin-api
-s2p keygen -o dev
-s2p build . --key dev.sec -o dist    # запускает npm run build, кладёт результат в ui/
-s2p verify dist/example-ui-0.1.0-all.s2p --pub dev.pub
+(cd "$SDK/packages/plugin-api" && npm ci && npm run build)
+npm install -D "$SDK/packages/plugin-api"
+npm run check
 ```
 
-Проверка типов: `npm run check`. Исходники интерфейса — `ui-src/` (в архив не попадают), `s2p.json` —
-шаг сборки: команда получает каталог результата в `S2P_UI_OUT`.
+## Поддержка
+
+Вопросы задавайте в [Telegram](https://t.me/ssplify). В [issue](https://github.com/splify2/plugin-sdk/issues) приложите вывод `s2p version` и текст ошибки сборки.
+
+[CloudTips](https://pay.cloudtips.ru/p/fb925110) · [Донаты в криптовалюте](https://github.com/splify2/plugin-sdk#поддержать-проект)
+
+## Сборка
+
+Создайте ключ один раз вне каталога плагина.
+
+```sh
+s2p keygen -o ../example-ui-dev
+s2p lint .
+s2p build . --key ../example-ui-dev.sec
+s2p verify dist/example-ui-0.1.0-all.s2p --pub ../example-ui-dev.pub
+```
+
+## Файлы плагина
+
+Исходники лежат в `ui-src/`, переводы в `i18n/`. При сборке `s2p` передаёт Vite каталог результата в `S2P_UI_OUT`. Интерфейс использует общий с панелью Preact.
+
+[Руководство по разработке](https://github.com/splify2/plugin-sdk/blob/main/docs/guide.md) · [Формат манифеста](https://github.com/splify2/plugin-sdk/blob/main/docs/manifest.md)
+
+## Лицензия
+
+В `plugin.json` шаблона указана `MIT`.

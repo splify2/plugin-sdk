@@ -1,11 +1,6 @@
 # splify2-api 1.2 — что добавлено к 1.1
 
-splify2 26.11 говорит splify2-api **1.2**. Прибавка к [splify2-api.md](splify2-api.md) и [splify2-api-1.1.md](splify2-api-1.1.md): плагин,
-написанный по 1.0 и 1.1, работает без изменений. Плагину, которому нужно новое, пишут `compat.splify2-api: "^1.2"`.
-
-Нужда: шлюз для приложений вне LuCI (Desktop API) уезжает из пакета `splify2` в плагин `desktop-api`
-([SPLIFY2_PLATFORM.md](https://github.com/splify2/splify2), раздел 6). Шлюз — CGI веб-сервера, и плагину нужен шов, который
-выставит его наружу.
+CGI для внешних приложений в [API прежней панели](splify2-api.md). Для этих функций укажите `"splify2-api": "^1.2"` в `compat`. Версия хоста возвращается в поле `splify2_api` ответа `plugins_list`. Проверка на заглушке из корня SDK — `sh tests/compat/run.sh <каталог плагина> 1.2`.
 
 ## `splify2.cgi`: плагин выставляет CGI
 

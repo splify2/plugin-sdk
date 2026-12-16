@@ -1,98 +1,93 @@
-<div align="center">
+# SDK плагинов Steer
 
-<img src="https://splify2.github.io/assets/img/logo.svg" width="104" alt="">
+Утилита `s2p` проверяет манифесты, собирает и подписывает плагины Steer, создаёт индекс репозитория. Для сборки самой утилиты нужен Go 1.21 или новее.
 
-# plugin-sdk
-
-**Всё, чтобы написать, собрать, подписать и выпустить плагин для splify2 и ядра steer — без SDK OpenWrt**
-
-[![Лицензия](https://img.shields.io/badge/лицензия-MIT-6d5ce7)](LICENSE)
-[![Документация](https://img.shields.io/badge/документация-splify2.github.io-a897ff)](https://splify2.github.io/docs/)
-[![Telegram](https://img.shields.io/badge/Telegram-чат-2CA5E0?logo=telegram&logoColor=white)](https://t.me/ssplify)
-
-</div>
-
-Плагин — архив `.s2p` с манифестом `plugin.json`: вид выхода или протокол для steer, интерфейс для
-панели splify2, тема или перевод. SDK даёт спецификации, инструмент `s2p`, заготовки и пакет типов
-`@splify2/plugin-api`.
-
-## Возможности
-
-- **`s2p`** — один статический файл на Go без зависимостей: `lint`, `build`, `sign`, `verify`, `index`, `cc`,
-  `new`, `keygen`
-- **Одинаковый вход — одинаковые байты**: ustar в одном gzip без времени и владельцев, MANIFEST с SHA-256;
-  повторная сборка плагина с машинным кодом даёт тот же архив
-- **Подпись usign/signify (Ed25519)** в формате `usign`; несколько блоков в одном файле — для ротации
-  ключей. Стенд сверяет подпись независимо через `openssl`, а где есть `usign` — и им
-- **C под 12 архитектур OpenWrt через zig (musl)**, без SDK OpenWrt: программа-помощник и `.so` по
-  [steer-abi](docs/steer-abi.md)
-- **Заготовки**: программа-помощник, `.so`, интерфейс на vite, тема, перевод — каждая собирается в `.s2p`
-- **`s2p lint`** смотрит на манифест, файлы, права, теги совместимости, словари и сам машинный код:
-  машина ELF, экспорт `.so`, `DT_NEEDED`; в программах плагина — обращения к внутренностям каркаса вместо служб
-  хоста (`--official` делает их отказом)
-- **`s2p index`** собирает и подписывает индекс репозитория: много плагинов, много версий и архитектур,
-  отзыв и удаление версий
-
-## Установка
-
-Нужен Go 1.21+. Для C — zig 0.13 (в `PATH` или `S2P_ZIG`) либо docker с образом `steer-builder:wolfssl`.
-
-```sh
-git clone https://github.com/splify2/plugin-sdk && cd plugin-sdk
-sh build.sh                       # bin/s2p; положите его в PATH
-```
+[Чат в Telegram](https://t.me/ssplify) · [GitHub Issues](https://github.com/splify2/plugin-sdk/issues) · [CloudTips](https://pay.cloudtips.ru/p/fb925110) · [Криптовалюта](#поддержать-проект)
 
 ## Быстрый старт
 
+Создайте плагин из шаблона `helper`. Для проверки манифеста достаточно Go. Для сборки C установите Zig 0.13 в `PATH` или задайте путь к нему в `S2P_ZIG`.
+
 ```sh
-s2p new helper ./myplug           # заготовки: helper, so, ui, theme, lang
+git clone https://github.com/splify2/plugin-sdk
+cd plugin-sdk
+sh build.sh
+export PATH="$PWD/bin:$PATH"
+cd ..
+s2p new helper ./myplug
+s2p lint ./myplug
+```
+
+Соберите и проверьте архив для `x86_64`. Ключ создайте один раз **вне каталога плагина**. Файлы внутри `myplug` могут попасть в архив.
+
+```sh
+s2p keygen -o dev
 cd myplug
-s2p keygen -o dev                 # ключ для разработки: dev.sec (секрет) и dev.pub
-s2p lint .
-s2p build . --key dev.sec         # dist/myplug-0.1.0-<арх>.s2p под архитектуры манифеста
-s2p verify dist/myplug-0.1.0-x86_64.s2p --pub dev.pub
+s2p build . --arch x86_64 --key ../dev.sec
+s2p verify dist/myplug-0.1.0-x86_64.s2p --pub ../dev.pub
 ```
 
-На роутере с ядром steer 2.1: `steer plugin install --file myplug-0.1.0-<арх>.s2p --unsigned` (без подписи —
-только из файла, для разработки) либо подпись вашего ключа, принятого человеком. Подробно — в
-[docs/guide.md](docs/guide.md).
+## Поддержка
 
-Репозиторий плагинов:
+Вопросы задавайте в [Telegram](https://t.me/ssplify). В [issue](https://github.com/splify2/plugin-sdk/issues) укажите вывод `s2p version`, шаблон, команду и текст ошибки. Приложите минимальный `plugin.json`.
+
+## Поддержать проект
+
+[CloudTips](https://pay.cloudtips.ru/p/fb925110)
+
+<details>
+<summary>Донаты в криптовалюте</summary>
+
+**Bitcoin (BTC)**
+
+`bc1q0d2j8zgrfnr33j83y9hza3mk0py8xtpzg5wxxv`
+
+<img src="docs/img/donate-btc.png" width="144" alt="QR для Bitcoin (BTC)">
+
+**TON и USDT в сети TON**
+
+`UQA_zsyjS1uVC4r0aGfCiY6skZvMsqeeUb7K425eq42KYVai`
+
+<img src="docs/img/donate-ton.png" width="144" alt="QR для TON и USDT в сети TON">
+
+В кошельке выберите Toncoin (TON) или USDT. Отправляйте USDT только в сети TON. Ethereum и Tron для этого адреса не подходят.
+
+**Только ETH в сети Ethereum**
+
+`0xD6dc71Eba770A4527a94FBa9D369cf6f2B2CFB15`
+
+<img src="docs/img/donate-eth.png" width="144" alt="QR для ETH в сети Ethereum">
+
+</details>
+
+## Выбор шаблона
+
+- `helper` запускает отдельную программу под управлением `steerd`. Для библиотеки внутри процесса демона есть `s2p new so ./myso`. Вместо локального Zig можно использовать Docker с образом `steer-builder:wolfssl`.
+- `ui`, `lang` и `theme` относятся к интерфейсу прежней панели. Контракты `splify2-api` и `host-api` не подтверждают совместимость со SteerUI.
+- На роутере выполните `steer version --json`. Сопоставьте `api` и `abi` с требованиями `compat`. У Steer 2.7.2 это 1.7 и 1.0. SDK 1.6.0 описывает `steer-api` до [1.5](docs/steer-api-1.5.md).
+
+## Установка на тестовый роутер
+
+Для локальной проверки без публикации соберите `s2p build . --arch x86_64 --unsigned -o ../local`. Замените `x86_64` на архитектуру из `s2p arches` и `plugin.json`, соответствующую `DISTRIB_ARCH` роутера. Скопируйте файл из `../local` в `/tmp`. На роутере с `steer-core` выполните
 
 ```sh
-s2p index dist -o repo --repo mine --pub dev.pub --key index.sec --mirror https://example.org/plugins/
-s2p verify repo/index.json --pub index.pub --base repo
+steer plugin install --file /tmp/myplug-0.1.0-x86_64.s2p --unsigned
+steer plugin status myplug
 ```
 
-## Что в репозитории
+Используйте `--unsigned` только для своей тестовой сборки. Для распространения [подпишите архив и индекс](docs/guide.md#10-подпись-ключи-выпуск).
 
-| Путь | Что |
-|---|---|
-| [docs/guide.md](docs/guide.md) | как написать плагин: от заготовки до выпуска |
-| [docs/manifest.md](docs/manifest.md) · [schema/plugin.schema.json](schema/plugin.schema.json) | манифест `plugin.json` |
-| [docs/index.md](docs/index.md) · [schema/index.schema.json](schema/index.schema.json) | индекс репозитория, отбор версии |
-| [docs/s2p.md](docs/s2p.md) | архив, подпись, раскладка, установка, откат, автообновление |
-| [docs/steer-api.md](docs/steer-api.md) | steer-api v1: программы, evline, хуки, сокет, nft, ресурсы; прибавки 1.1–1.4 — `docs/steer-api-1.*.md` (1.4 — `steer.platform`) |
-| [docs/steer-errors.md](docs/steer-errors.md) | коды отказов ядра: `code` и `args` рядом с текстом `error`, как каркас их переводит |
-| [docs/splify2-api.md](docs/splify2-api.md) | splify2-api v1: хуки каркаса, задачи, события, псевдонимы и переопределения методов, службы хоста и граница API; прибавки 1.1–1.3 — `docs/splify2-api-1.*.md` (1.3 — методы `awg_*`); тесты совместимости `tests/compat` |
-| [docs/steer-abi.md](docs/steer-abi.md) · [include/steer/plugin.h](include/steer/plugin.h) | steer-abi v1: `.so` в `steerd` |
-| [docs/host-api.md](docs/host-api.md) · [packages/plugin-api](packages/plugin-api) | host API панели, типы `@splify2/plugin-api` |
-| [docs/spec-fields.md](docs/spec-fields.md) · [docs/migration-2.1.md](docs/migration-2.1.md) | поля спеки для ядра; переход на steer-core 2.1.0 |
-| [docs/open.md](docs/open.md) | выборы без решения владельца |
-| [docs/steer-ui.md](docs/steer-ui.md) | Steer UI: проверенные возможности SDK, недостающий inbound-контракт и порядок расширения |
-| [cmd/s2p](cmd/s2p) | инструмент `s2p` |
-| [include/s2p/evline.h](include/s2p/evline.h) · [lib/evline](lib/evline) | события программы ядру без зависимостей |
-| [templates/](templates) | заготовки: `helper`, `so`, `ui`, `theme`, `lang` |
-| [examples/](examples) | образцы манифестов и индекса |
-| [tests/](tests) | стенд: `sh tests/run.sh` |
+## Документация
 
-## Проверка
+- [От шаблона до релиза](docs/guide.md) · [Манифест](docs/manifest.md) · [Формат .s2p](docs/s2p.md) · [Индекс](docs/index.md)
+- [API ядра](docs/steer-api.md) · [ABI](docs/steer-abi.md) · [Коды ошибок](docs/steer-errors.md) · [Конфигурация Steer](https://github.com/splify2/steer/blob/main/docs/spec-v2.md)
+- [API прежней панели](docs/splify2-api.md) · [Host API](docs/host-api.md) · [Типы TypeScript](packages/plugin-api)
+- [Схема манифеста](schema/plugin.schema.json) · [Схема индекса](schema/index.schema.json) · [Шаблоны](templates) · [Примеры](examples)
 
-```sh
-sh tests/run.sh               # lint, build, sign, verify, index; C под x86_64, aarch64_cortex-a53, arm, mips
-FULL=1 sh tests/run.sh        # C под все 12 архитектур
-NO_UI=1 sh tests/run.sh       # без npm
-```
+## Для разработчиков
 
-Стенд проверяет детерминизм сборки, порчу подписи, чужой и отозванный ключ, пути `..` и другие изъяны
-архива, `file` и `readelf` у собранных `.so` и помощников, индекс из нескольких плагинов и версий.
+`go test ./...` проверяет Go-код. [tests/run.sh](tests/run.sh) проверяет сборку архивов, подписи и индекс. `NO_UI=1 sh tests/run.sh` пропускает сборку UI. [Открытые вопросы](docs/open.md) и [черновик контракта](docs/provider-v1-draft.md) описывают работу над SDK.
+
+## Лицензия
+
+[MIT](LICENSE).

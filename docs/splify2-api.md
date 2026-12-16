@@ -1,4 +1,6 @@
-# splify2-api v1: бэкенд splify2 для плагинов
+# `splify2-api` для плагинов прежней панели
+
+Контракт относится к [прежней панели](https://github.com/splify2/splify2). Совместимость со SteerUI не подтверждена.
 
 Версия **1.3**. Прибавки minor: [1.1](splify2-api-1.1.md) — `splify2.luci.interface`, метод `paths`; [1.2](splify2-api-1.2.md) — `splify2.cgi`; [1.3](splify2-api-1.3.md) — методы `awg_list`, `awg_put`, `awg_del`. Тег совместимости — `compat.splify2-api` ([manifest.md](manifest.md)). Хост пишет свою версию API
 в ответ `plugins_list` (поле `splify2_api`) и в `SPLIFY2_API` (major, число) каждой программе плагина. Правило
